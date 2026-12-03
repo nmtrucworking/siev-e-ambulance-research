@@ -1,0 +1,234 @@
+P0 Tối ưu đa mục tiêu điều phối xe cấp cứu điện dựa trên mức độ khẩn cấp, thời gian di chuyển, khả năng tiếp nhận y tế và trạng thái năng lượng
+P1 Nguyễn Minh Trúc*, Nguyễn Phạm Ngọc Châu, Phạm Trần Phúc Đạt
+P2 Trường Đại học Nguyễn Tất Thành, Thành phố Hồ Chí Minh, Việt Nam
+P3 *Tác giả liên hệ: Nguyễn Minh Trúc – Email: nmtruc.study@gmail.com
+P4 Tóm tắt
+P5 Việc điện hóa đội xe cấp cứu bổ sung các ràng buộc về mức pin, dự trữ năng lượng và sạc vào những yêu cầu vốn có của điều phối cấp cứu: đáp ứng nhanh, ưu tiên ca nặng và chọn bệnh viện có đủ chuyên khoa, năng lực tiếp nhận. Nghiên cứu đánh giá việc tích hợp bốn yếu tố này trong một quyết định điều phối tại từng ca bằng mô phỏng. Phương pháp gồm bộ dữ liệu tổng hợp có kiểm soát trên địa bàn Thành phố Hồ Chí Minh (10 xe, 6 bệnh viện, 4 trạm sạc, 100 ca mỗi lần lặp), thời gian di chuyển tính trên mạng đường OpenStreetMap, mô phỏng sự kiện rời rạc và so sánh ghép cặp bốn chính sách: gần nhất, nhận biết bệnh viện, khả thi năng lượng tất định và chính sách tích hợp giải bằng quy hoạch nguyên hỗn hợp với ràng buộc ε. Thí nghiệm gồm 3 kịch bản × 30 lần lặp × 4 chính sách (360 lần chạy, không có lần chạy lỗi). So với hai chính sách đối chứng khả thi, chính sách tích hợp giảm thời gian đáp ứng trung bình 0,106–0,149 phút (khoảng 6,4–8,9 giây), khoảng tin cậy bootstrap 95% không chứa 0; đổi lại, tỷ lệ phục vụ khả thi thấp hơn chính sách khả thi tất định 0,37–1,10 điểm phần trăm. Phân tích hòa vốn cho thấy lợi ích về thời gian chỉ bù được thiệt hại này khi mỗi ca không được phục vụ kịp thời bị chậm thêm không quá khoảng 10 phút (kịch bản bình thường), 31 phút (cao điểm) và 24 phút (nhu cầu cao). Chính sách tích hợp vì vậy tạo ra sự đánh đổi có hệ thống chứ không vượt trội toàn diện. Kết luận chỉ áp dụng cho mô hình mô phỏng với thời gian lưu thông tự do và năng lực bệnh viện giả lập; chưa hiệu chỉnh bằng dữ liệu thực địa và chưa cho phép suy ra hiệu quả lâm sàng.
+P6 Từ khóa: điều phối xe cấp cứu; xe cấp cứu điện; tối ưu đa mục tiêu; trạng thái sạc pin; lựa chọn bệnh viện; mô phỏng sự kiện rời rạc.
+P7 © 2026 Journal of Science and Technology – NTTU
+P8 1 Đặt vấn đề
+P9 1.1 Bối cảnh và tổng quan nghiên cứu
+P10 Điều phối xe cấp cứu ngoại viện là bài toán ra quyết định dưới áp lực thời gian, trong đó xe, nhân lực và năng lực tiếp nhận của các cơ sở y tế đều hữu hạn. Các mô hình truyền thống chủ yếu tối ưu thời gian tiếp cận hiện trường, mức bao phủ và phân bố phương tiện, phát triển từ bài toán định vị – phân bổ đến điều phối và bố trí lại xe theo thời gian thực [1]. Quy tắc “xe gần nhất” và “bệnh viện gần nhất” đơn giản, dễ vận hành nhưng chỉ phản ánh một phần thực tế: các ca có mức khẩn cấp khác nhau, bệnh viện có chuyên khoa và mức tải khác nhau, còn quyết định chọn bệnh viện đích làm thay đổi thời gian quay vòng của xe và qua đó ảnh hưởng đến khả năng đáp ứng các ca kế tiếp.
+P11 Các nghiên cứu gần đây tích hợp nhiều yếu tố hơn. Rahmani và cộng sự mô hình hóa đồng thời điều phối, phân bệnh nhân tới bệnh viện, mức khẩn cấp, chuyên khoa, năng lực tiếp nhận và bố trí lại xe [2]. Drabecki và cộng sự giải bài toán ghép đội cấp cứu với bệnh nhân và ghép bệnh nhân với khoa cấp cứu có chuyên khoa phù hợp [3]. Yavari và cộng sự cho thấy quá tải khoa cấp cứu làm thay đổi quyết định điều phối và chọn đích đến [4]; Xu và cộng sự kết hợp dự báo giường trống với mô phỏng để khuyến nghị bệnh viện [5]; Tedesco và cộng sự đánh giá bằng mô phỏng các tiêu chí chọn bệnh viện [6]. Về mức khẩn cấp và đa mục tiêu, đã có mô hình định tuyến theo mức độ nặng của bệnh nhân [7] và thuật toán tiến hóa đa mục tiêu cho điều phối – bố trí lại xe [8]. Những công trình này cho thấy việc xét năng lực bệnh viện trong điều phối tự thân không còn là điểm mới.
+P12 Khi đội xe được điện hóa, quyết định điều phối chịu thêm ràng buộc vật lý về năng lượng: xe phải đủ trạng thái sạc (state of charge, SOC) để hoàn thành chuỗi nhiệm vụ, giữ mức dự trữ an toàn và tiếp cận được điểm sạc. Dieleman và Jagtenberg cho thấy dung lượng pin, thời gian sạc và hạ tầng sạc có thể ảnh hưởng tới thời gian đáp ứng của xe cấp cứu điện [9]; Rottkamp và cộng sự xét bố trí lại xe cấp cứu điện theo mức năng lượng còn lại và vị trí trạm sạc [10]. Ngoài lĩnh vực cấp cứu, bài toán định tuyến xe điện đã có các mô hình về SOC, sạc, dự báo năng lượng, độ tin cậy của lộ trình và tuổi thọ pin [11]–[13]; bất định thời gian di chuyển cũng đã được xét trong bài toán đặt vị trí xe cấp cứu [14]. Vì vậy SOC không thể chỉ là một số hạng bổ sung trong hàm mục tiêu; nó phải làm thay đổi tập phương án khả thi hoặc quỹ đạo trạng thái của đội xe.
+P13 1.2 Khoảng trống nghiên cứu và điểm khác biệt
+P14 Từng thành phần (mức khẩn cấp, bệnh viện, năng lượng) và nhiều tổ hợp lân cận đều đã có tiền lệ (Bảng 1). Nghiên cứu này không đề xuất thuật toán tối ưu mới: ràng buộc ε và quy hoạch nguyên hỗn hợp (MILP) là các kỹ thuật chuẩn. Khoảng trống được đặt ở mức quyết định điều phối tác nghiệp. Trong phạm vi các công trình đã rà soát [1]–[14], nhóm tác giả chưa thấy đánh giá ghép cặp nào đo đồng thời ảnh hưởng của mức khẩn cấp, năng lực bệnh viện, thời gian di chuyển và năng lượng xe điện (kể cả bất định năng lượng) lên cùng một quyết định chọn xe và bệnh viện. Câu hỏi đặt ra là sự tích hợp đó làm thay đổi bao nhiêu thời gian đáp ứng, thời gian tới bệnh viện phù hợp và tỷ lệ phục vụ khả thi so với các chính sách chỉ dùng một phần thông tin, và cái giá phải trả là gì.
+P15 Bảng 1. Đối chiếu nghiên cứu này với các nhóm công trình liên quan
+P16 Ghi chú: cột “Trọng tâm” tóm tắt nội dung chính của nhóm công trình; so sánh chỉ nhằm xác định phần bổ sung của nghiên cứu này, không đánh giá chất lượng của các công trình đó.
+P17 1.3 Mục tiêu, câu hỏi và đóng góp
+P18 Mục tiêu là xây dựng và kiểm chứng một quy trình mô phỏng – tối ưu trong đó mức ưu tiên của ca, năng lực tiếp nhận của bệnh viện, trạng thái phương tiện và giới hạn năng lượng được xét đồng thời khi chọn xe và bệnh viện, đồng thời làm cho mọi kết quả định lượng truy vết được tới cấu hình, hạt giống, chính sách và tệp kết quả. Phạm vi là quyết định tác nghiệp tại thời điểm ca xuất hiện; nghiên cứu không xét vị trí đặt trạm dài hạn, lịch nhân sự, quy hoạch trạm sạc hay suy giảm pin dài hạn.
+P19 Ba câu hỏi nghiên cứu được đặt ra. RQ1: trên cùng một thực thể ngoại sinh, bốn chính sách khác nhau thế nào về thời gian đáp ứng, tỷ lệ phục vụ khả thi, tỷ lệ đạt ngưỡng thời gian đáp ứng tối đa (SLA) và khả năng đưa bệnh nhân tới bệnh viện phù hợp? RQ2: chính sách tích hợp có tạo giá trị biên so với các đối chứng khả thi hơn, hay chỉ dịch chuyển điểm đánh đổi giữa tốc độ và khả năng phục vụ, và sự đánh đổi đó có đáng giá về mặt thực tiễn không? RQ3: kết quả có giữ cùng chiều trong ba kịch bản bình thường, cao điểm và nhu cầu cao không? Các câu hỏi về biên Pareto đầy đủ, tách ảnh hưởng từng thành phần và hiệu quả lâm sàng nằm ngoài phạm vi.
+P20 Đóng góp gồm bốn phần: (i) công thức hóa quyết định tích hợp với hệ ràng buộc cứng lồng nhau và một mệnh đề cho phép tách hiệu ứng của quy tắc chọn khỏi hiệu ứng của quỹ đạo trạng thái (mục 2.3); (ii) bộ dữ liệu chuẩn tổng hợp có kiểm soát cùng thí nghiệm ghép cặp với số ngẫu nhiên chung, 3 kịch bản × 30 lần lặp × 4 chính sách; (iii) định lượng cả lợi ích về thời gian lẫn chi phí về khả năng phục vụ, kèm phân tích hòa vốn (mục 3.4); (iv) mã nguồn và quy trình khóa băm cho phép tái lập kết quả.
+P21 2 Giải quyết vấn đề và phương pháp nghiên cứu
+P22 2.1 Thiết kế nghiên cứu và quy mô bộ dữ liệu
+P23 Nghiên cứu gồm hai phần. Phần thứ nhất là rà soát có cấu trúc (không phải rà soát hệ thống theo PRISMA, vì không có quy trình xuất bản ghi, loại trùng và sàng lọc độc lập bởi hai người) nhằm định vị các nghiên cứu liên quan và chọn chính sách đối chứng; phạm vi gồm điều phối và bố trí xe, phân loại mức khẩn cấp, chọn bệnh viện, xe điện và SOC, tối ưu đa mục tiêu và ngẫu nhiên. Phần thứ hai là tối ưu hóa dựa trên mô phỏng sự kiện rời rạc (DES) trên bộ dữ liệu chuẩn tổng hợp, so sánh bốn chính sách điều phối.
+P24 Mỗi lần lặp mô phỏng kéo dài 24 giờ với 10 xe, 6 bệnh viện, 4 trạm sạc và 100 ca. Quy mô này được chọn có chủ đích: (i) mỗi ca có 10 × 6 = 60 cặp xe – bệnh viện nên toàn bộ tập ứng viên được liệt kê và kiểm tra trong từng quyết định (540.000 ứng viên cho 90 thực thể ngoại sinh) và mỗi bài toán MILP giải được trong thời gian ngắn; (ii) tải trung bình 10 ca/xe/ngày đủ để các xe cạnh tranh nhau và để SOC giảm đáng kể trong ngày; (iii) 6 bệnh viện gồm 4 bệnh viện đa khoa hoặc chuyên sâu và 2 bệnh viện chuyên khoa sản, nhi, nên mỗi loại ca chỉ tương thích với một tập con bệnh viện; (iv) 4 trạm sạc công suất 100–150 kW đại diện cho hạ tầng sạc nhanh tập trung. Đây là quy mô của một bộ dữ liệu chuẩn có kiểm soát, không phải ước lượng quy mô thực của một đơn vị cấp cứu tại Thành phố Hồ Chí Minh; độ nhạy theo số ca (60, 100 và 150 ca) đã được đăng ký trong danh mục tham số nhưng chưa được chạy trong thí nghiệm cuối.
+P25 2.2 Nguồn dữ liệu, giả định và kịch bản
+P26 Mạng đường lấy từ OpenStreetMap và xử lý bằng thư viện OSMnx [15]: đồ thị đường bộ, gắn điểm vào nút gần nhất và tính ma trận quãng đường, thời gian di chuyển giữa các điểm. Trong thí nghiệm cuối, hệ số nhân thời gian di chuyển được giữ bằng 1,0 nên thời gian di chuyển là thời gian lưu thông tự do theo mạng, chưa phản ánh ùn tắc theo giờ. Hồ sơ sáu bệnh viện (tên, tọa độ, danh mục chuyên khoa) được tuyển chọn thủ công cho bộ dữ liệu; năng lực tiếp nhận là đại lượng mô hình, không phải số giường trống thực. Các tham số còn lại là giả định mô phỏng, được liệt kê cùng cơ sở và miền độ nhạy đã đăng ký ở Bảng 2.
+P27 Bảng 2. Tham số chính của bộ dữ liệu chuẩn và cơ sở lựa chọn
+P28 Ghi chú: P1–P4 là bốn mức ưu tiên, giảm dần độ khẩn cấp; SLA tương ứng là 8; 15; 30 và 45 phút, trọng số khẩn cấp λ tương ứng 4; 3; 2 và 1.
+P29 Ba kịch bản được xây dựng bằng cách thay đổi cơ cấu mức ưu tiên, trạng thái năng lực bệnh viện và SOC ban đầu (Bảng 3), với số ca cố định 100. Vì vậy kịch bản “nhu cầu cao” là một stress về cấu hình bất lợi (nhiều ca khẩn cấp, bệnh viện hạn chế, pin thấp hơn), không phải bằng chứng về lượng cuộc gọi tuyệt đối tăng.
+P30 Bảng 3. Cấu hình ba kịch bản
+P31 Ghi chú: trạng thái năng lực được lấy mẫu độc lập cho từng bệnh viện trong mỗi khung 15 phút; SOC ban đầu phân bố đều trong khoảng nêu trên; 8% xe bắt đầu ở trạng thái đang sạc và 6% đang bảo dưỡng.
+P32 2.3 Mô hình quyết định tại từng ca
+P33 Cách tiếp cận không giải một bài toán MILP chung cho toàn bộ hàng đợi ca mà ra quyết định tại thời điểm ca i xuất hiện, dựa trên trạng thái hiện tại của mô phỏng. Cách mô tả này phản ánh đúng cài đặt và tránh đồng nhất quyết định từng ca với bài toán phân công theo lô.
+P34 Tập ứng viên. Với ca i, mỗi ứng viên j = (a, h) là một cặp xe a và bệnh viện h. Với mỗi ứng viên, mô hình tính: rj là thời gian xe di chuyển tới hiện trường (phút), gọi là thời gian đáp ứng; tj là thời gian vận chuyển từ hiện trường tới bệnh viện; bj là thời gian chờ tiếp nhận theo trạng thái năng lực mô hình tại thời điểm dự kiến tới; uj = tj + bj; và các quãng đường d1 (xe – hiện trường), d2 (hiện trường – bệnh viện), d3 (bệnh viện – trạm sạc gần nhất), đều tính trên mạng đường. Năng lượng tất định và năng lượng có xét bất định của nhiệm vụ lần lượt là
+P35 		(1)
+P36 		(2)
+P37 trong đó α (kWh/km) là suất tiêu thụ, Eyt (kWh) là năng lượng cấp cho thiết bị y tế trong ca và β ≥ 0 là hệ số đệm bất định (Bảng 2). Gọi C (kWh) là dung lượng pin, σ là SOC hiện tại và ρ là mức dự trữ (cùng tính bằng %). Phần năng lượng khả dụng trên mức dự trữ và tỷ lệ năng lượng tiêu hao của ứng viên là
+P38 		(3)
+P39 Điều kiện đủ năng lượng được viết là Etđ ≤ U (chính sách B4) hoặc Ebđ ≤ U, tương đương fj ≤ 1 (chính sách B6). Do Etđ và Ebđ đã gồm cả chặng tới trạm sạc gần nhất, xe được chọn vẫn còn đủ năng lượng để đi sạc sau nhiệm vụ mà không xuống dưới mức dự trữ.
+P40 Ràng buộc cứng. Mỗi chính sách chỉ xét các ứng viên thuộc tập khả thi Fk của nó (Bảng 4): sẵn sàng, tiếp cận được, bệnh viện nhận cấp cứu và đủ năng lượng tới bệnh viện (B0); thêm chuyên khoa phù hợp và còn năng lực tiếp nhận (B3); thêm dự trữ SOC tất định (B4); hoặc thay bằng dự trữ SOC có hệ số đệm (B6).
+P41 Bài toán của chính sách B6. Gọi Ji là tập ứng viên của ca i thuộc F6. Biến quyết định xj ∈ {0; 1} bằng 1 nếu chọn ứng viên j. Gọi SLAi là ngưỡng thời gian đáp ứng tối đa của ca theo mức ưu tiên, λi là trọng số khẩn cấp và ℓj = max{0; rj − SLAi} là độ trễ vượt ngưỡng. B6 giải
+P42 		(4)
+P43 với các ràng buộc
+P44 		(5)
+P45 		(6)
+P46 		(7)
+P47 Hàm mục tiêu (4) ưu tiên thời gian đáp ứng và phạt độ trễ SLA theo mức khẩn cấp; ràng buộc (5) bảo đảm chọn đúng một ứng viên; (6) và (7) là hai ràng buộc ε giới hạn chi phí phụ, gồm thời gian vận chuyển cộng chờ và tỷ lệ năng lượng tiêu hao. Tham số ε không được chỉnh theo kết quả mà được xác định bằng quy tắc định trước, tương đối so với phương án tốt nhất của chính ca đó:
+P48 		(8)
+P49 với ΔT(p) = 6; 10; 15 và 20 phút cho mức ưu tiên P1–P4 (ca càng khẩn cấp thì chênh lệch vận chuyển cho phép càng nhỏ) và δE = 0,20. Các giá trị này là giả định cấu hình được ấn định trước khi chạy thí nghiệm cuối; chưa có quét lưới ε, vì vậy kết quả ứng với một điểm vận hành chứ không phải biên Pareto đầy đủ. Phương án có uj nhỏ nhất luôn thỏa (6); nếu không có phương án nào thỏa đồng thời (6) và (7), bộ giải trả về không khả thi, hệ thống nới ε, chọn phương án có giá trị mục tiêu nhỏ nhất trong Ji (vẫn thuộc F6) và ghi nhận số lần nới.
+P50 Vì mỗi quyết định chỉ chọn đúng một ứng viên, bài toán (4)–(7) thoái hóa thành việc loại các ứng viên vi phạm (6), (7) rồi chọn phương án có giá trị mục tiêu nhỏ nhất. Dạng MILP được giữ để mô hình mở rộng được sang quyết định đồng thời nhiều ca hoặc nhiều xe mà không đổi cách diễn đạt ràng buộc; bộ giải là HiGHS qua scipy.optimize.milp với giới hạn 10 giây mỗi quyết định. Các chính sách B0, B3 và B4 chọn theo thứ tự từ điển: B0 theo (rj, tj, mã bệnh viện), B3 theo (rj, uj, mã bệnh viện) và B4 theo (rj, uj, fjtđ = Etđ/U).
+P51 Mệnh đề 1 (tính lồng nhau). Với β ≥ 0, tại cùng một trạng thái mô phỏng, các tập khả thi và thời gian đáp ứng cực tiểu r∗k = min{rj : j ∈ Fk} thỏa
+P52 		(9)
+P53 trong đó rB6 là thời gian đáp ứng của ứng viên do B6 chọn. Chứng minh. Vì Ebđ = (1 + β)Etđ ≥ Etđ nên Ebđ ≤ U kéo theo Etđ ≤ U; điều kiện này kéo theo đủ năng lượng tới bệnh viện vì Etđ còn gồm chặng tới trạm sạc. B3 thêm hai điều kiện (chuyên khoa, năng lực) vào B0 và B4 thêm điều kiện SOC vào B3, nên các tập lồng nhau. B0, B3, B4 chọn ứng viên có rj nhỏ nhất trong tập của mình; ứng viên do B6 chọn có rj không nhỏ hơn cực tiểu trong F6. □
+P54 Hệ quả. Tại một trạng thái cho trước, B6 không thể cho thời gian đáp ứng nhỏ hơn B4. Do đó mức giảm thời gian đáp ứng trung bình của B6 quan sát ở mục 3 không thể xuất phát từ quy tắc chọn ở từng bước; nó chỉ có thể do (i) hiệu ứng quỹ đạo: các quyết định trước làm thay đổi trạng thái đội xe (vị trí, SOC, số xe đang sạc) và qua đó thay đổi tập ứng viên của các ca sau, hoặc (ii) hiệu ứng chọn mẫu: thời gian đáp ứng trung bình chỉ tính trên các ca được phục vụ, mà B6 phục vụ ít ca hơn. Hệ quả này định hướng phân tích ở mục 3.4 và 3.5.
+P55 2.4 Mô phỏng sự kiện rời rạc và bậc thang chính sách
+P56 Các ca được xử lý theo thứ tự thời gian. Mỗi chính sách giữ trạng thái đội xe riêng (vị trí, SOC, tình trạng, thời điểm sẵn sàng) và lớp phủ mức chiếm dụng bệnh viện riêng. Với ca được phục vụ, mô hình sinh các sự kiện: xe được điều đi, tới hiện trường, bắt đầu vận chuyển, tới bệnh viện và bàn giao (sau thời gian chờ cộng 10 phút bàn giao); bệnh viện giữ chỗ tiếp nhận 30 phút. SOC giảm theo quãng đường và năng lượng thiết bị; nếu SOC sau nhiệm vụ thấp hơn max(35%; ρ), xe đi sạc tại trạm gần bệnh viện nhất tới 80% rồi mới sẵn sàng. Ca không có ứng viên khả thi được ghi nhận là không được phục vụ; mô hình không có hàng chờ và không có xe hỗ trợ ngoài đội 10 xe. Hai chính sách xuất phát từ cùng một thực thể ngoại sinh vẫn tạo ra quỹ đạo nội sinh khác nhau, nên thiết kế ghép cặp ghép theo thực thể ngoại sinh chứ không ép trạng thái sau quyết định phải giống nhau.
+P57 
+P58 Hình 1. Quy trình ra quyết định tại từng ca và vòng cập nhật trạng thái của mô phỏng sự kiện rời rạc.
+P59 Bảng 4. Bậc thang chính sách trong thí nghiệm
+P60 Ghi chú: B0 không cùng tập khả thi với B3, B4, B6 (không ép chuyên khoa, năng lực và dự trữ SOC) nên chỉ dùng làm mốc mô tả. Mã B0, B3, B4, B6 theo bậc thang chính sách của kho mã nguồn.
+P61 
+P62 Hình 2. Bậc thang chính sách: mỗi bậc thêm ràng buộc cứng so với bậc trước nên các tập khả thi lồng nhau (F6 ⊆ F4 ⊆ F3 ⊆ F0).
+P63 2.5 Thiết kế thực nghiệm, chỉ tiêu và phân tích thống kê
+P64 Thí nghiệm gồm 3 kịch bản × 30 lần lặp × 4 chính sách = 360 lần chạy, tương ứng 90 thực thể ngoại sinh (kịch bản × lần lặp). Trong mỗi nhóm, bốn chính sách dùng chung dòng ca, hạt giống ngẫu nhiên, trạng thái đội xe ban đầu và quỹ đạo năng lực bệnh viện ngoại sinh (số ngẫu nhiên chung). Trước khi chạy, cấu hình, mã nguồn và dữ liệu đầu vào được khóa bằng băm SHA-256 để ngăn thay đổi sau khi quan sát kết quả; bộ dữ liệu qua 16 kiểm tra chất lượng và kết quả chạy qua 7 kiểm tra bất biến (ghép cặp, giới hạn, ràng buộc cứng, chuyển trạng thái sự kiện). Trình chạy cuối không cho phép dùng khoảng cách Haversine thay thế: nếu thiếu mạng OSMnx thì lần chạy phải thất bại.
+P65 Chỉ tiêu tính cho mỗi lần lặp gồm: (i) thời gian đáp ứng trung bình của các ca được phục vụ (phút); (ii) tỷ lệ phục vụ khả thi, là phần trăm trong 100 ca mà ca được phục vụ và lựa chọn thỏa đồng thời sẵn sàng, chuyên khoa, năng lực và dự trữ SOC tất định (ca không được phục vụ tính là không khả thi); (iii) tỷ lệ đạt SLA trên toàn bộ 100 ca; (iv) thời gian tới bệnh viện phù hợp, bằng thời gian đáp ứng cộng thời gian tại hiện trường và thời gian vận chuyển, tính trên ca được phục vụ tới bệnh viện đúng chuyên khoa; (v) phân vị 95 của thời gian đáp ứng ca P1 và số ca không được phục vụ. Theo cấu trúc của các tập khả thi, mọi ca được phục vụ bởi B4 hoặc B6 đều thỏa các điều kiện nói trên, nên với hai chính sách này tỷ lệ phục vụ khả thi trùng với tỷ lệ phục vụ.
+P66 Với mỗi chỉ tiêu, kịch bản và đối chứng c ∈ {B3, B4}, hiệu ứng ghép cặp trên lần lặp k là Δk = xkB6 − xkc và hiệu ứng trung bình là
+P67 		(10)
+P68 Δ̄ < 0 nghĩa là B6 tốt hơn với chỉ tiêu càng thấp càng tốt (thời gian) và Δ̄ > 0 nghĩa là B6 tốt hơn với chỉ tiêu càng cao càng tốt (tỷ lệ). Khoảng tin cậy 95% dùng bootstrap bách phân vị với 5.000 lần lấy mẫu lại từ 30 hiệu ứng ghép cặp (hạt giống 20260929); cỡ hiệu ứng là dz = Δ̄/sΔ. Theo góp ý phản biện, kiểm định hạng dấu Wilcoxon ghép cặp (không giả định phân phối chuẩn với n = 30) được dùng làm kiểm định chính và kiểm định t ghép cặp làm phân tích độ nhạy; giá trị p được hiệu chỉnh Holm trong họ 12 so sánh chính (2 chỉ tiêu × 2 đối chứng × 3 kịch bản). Các kiểm định này được bổ sung sau khi có kết quả cuối nên mang tính bổ sung (post hoc) và không làm thay đổi chỉ tiêu chính. Đơn vị thống kê là cặp (kịch bản, lần lặp), không phải từng ca, vì 100 ca trong cùng một lần lặp không độc lập; xem chúng là 100 quan sát độc lập sẽ gây giả lặp và đánh giá quá cao độ chắc chắn.
+P69 3 Kết quả và thảo luận
+P70 3.1 Chất lượng thực nghiệm
+P71 Thí nghiệm cuối hoàn tất 360/360 lần chạy, không có lần chạy lỗi; 90/90 nhóm ghép cặp đầy đủ, 7/7 kiểm tra bất biến và 16/16 kiểm tra chất lượng dữ liệu đạt, định tuyến chỉ dùng mạng OSMnx. Các kiểm tra này bảo đảm tính nhất quán và khả năng truy vết (không có lần chạy thiếu, không có chuyển sang khoảng cách khác, không lệch hạt giống), nhưng không chứng minh bộ dữ liệu đại diện cho phân bố ca cấp cứu thực hay hiệu quả lâm sàng.
+P72 3.2 Kết quả định lượng tuyệt đối
+P73 Bảng 5 báo cáo giá trị tuyệt đối (trung bình ± độ lệch chuẩn qua 30 lần lặp) của các chỉ tiêu chính cho từng chính sách và kịch bản. B0 là mốc mô tả vì không cùng tập khả thi; các chính sách có ràng buộc cứng loại bỏ các vi phạm chuyên khoa và năng lực theo thiết kế, nên khác biệt giữa B0 với B3–B6 phản ánh chủ yếu chi phí của quy tắc “gần nhất” trên một tập khả thi khác, không phải ưu thế vận hành.
+P74 Bảng 5. Giá trị tuyệt đối của các chỉ tiêu chính (trung bình ± độ lệch chuẩn, n = 30 lần lặp)
+P75 Ghi chú: các ô tô vàng cần điền từ tệp T1_absolute_means.csv do reviewer_tables.py tạo từ đầu ra của thí nghiệm cuối (experiments/paired_30); xóa ghi chú này và bỏ tô vàng sau khi điền.
+P76 [HIGHLIGHT] [Tác giả bổ sung 2–3 câu mô tả sau khi điền Bảng 5: mức tuyệt đối của thời gian đáp ứng và tỷ lệ phục vụ khả thi, so với SLA của ca P1 (8 phút), và xu hướng qua ba kịch bản.]
+P77 3.3 Hiệu ứng ghép cặp của chính sách tích hợp
+P78 Bảng 6 và Hình 3 trình bày hiệu ứng ghép cặp Δ̄ = B6 − đối chứng. Thời gian đáp ứng trung bình của B6 thấp hơn cả B3 và B4 ở cả ba kịch bản, với mức giảm 0,106–0,149 phút (khoảng 6,4–8,9 giây) và mức giảm lớn nhất ở kịch bản nhu cầu cao. Điểm đáng chú ý không phải độ lớn mà là chiều hiệu ứng nhất quán qua ba kịch bản và hai đối chứng. Theo đầu ra phân tích cuối, khoảng tin cậy bootstrap 95% của các hiệu ứng thời gian đáp ứng đều không chứa 0. Ở chiều ngược lại, so với B4, tỷ lệ phục vụ khả thi của B6 thấp hơn 1,10; 0,37 và 0,63 điểm phần trăm tương ứng ở các kịch bản bình thường, cao điểm và nhu cầu cao.
+P79 Bảng 6. Hiệu ứng ghép cặp Δ̄ = B6 − đối chứng, kèm khoảng tin cậy bootstrap 95% và giá trị p Wilcoxon đã hiệu chỉnh Holm
+P80 Ghi chú: các giá trị điểm ước lượng đã có từ phân tích cuối; các ô tô vàng (KTC, giá trị p, và Δ̄ tỷ lệ phục vụ so với B3) cần điền từ T2_paired_effects.csv. Δ̄ < 0 ở thời gian đáp ứng và Δ̄ > 0 ở tỷ lệ phục vụ nghĩa là B6 tốt hơn.
+P81 
+P82 Hình 3. Hiệu ứng ghép cặp của B6 lên thời gian đáp ứng trung bình (giá trị âm: B6 nhanh hơn). Khoảng tin cậy 95% sẽ được thêm khi có tệp T2.
+P83 [HIGHLIGHT] Cần phân biệt khoảng tin cậy không chứa 0 với kết luận kiểm định giả thuyết. Khoảng tin cậy bootstrap cho thấy hiệu ứng trung bình ổn định qua 30 lần lặp; kết luận về ý nghĩa thống kê chỉ được rút ra từ kiểm định ghép cặp đã hiệu chỉnh nhiều so sánh ở Bảng 6. [Tác giả bổ sung một câu nêu các so sánh có *p* đã hiệu chỉnh < 0,05 sau khi điền Bảng 6.]
+P84 3.4 Đánh đổi giữa tốc độ và khả năng phục vụ: ý nghĩa thực tiễn
+P85 Bảng 7 và Hình 4 đặt lợi ích và chi phí của B6 so với B4 cạnh nhau. Với B4 và B6, mức giảm tỷ lệ phục vụ khả thi bằng đúng số ca không được phục vụ tăng thêm trên 100 ca: 1,10; 0,37 và 0,63 ca. Đây là ca mà tập khả thi chặt hơn của B6 (do hệ số đệm β) không còn ứng viên nào, trong khi B4 vẫn tìm được xe.
+P86 Bảng 7. Lợi ích và chi phí của B6 so với B4
+P87 Ghi chú: giá trị tính từ các Δ̄ đã báo cáo; tổng thời gian tiết kiệm và τ∗ tính với số ca B4 phục vụ S ≈ 100 (cận trên), nên τ∗ là cận trên. Giá trị chính xác sẽ lấy từ T4_break_even.csv.
+P88 
+P89 Hình 4. Đánh đổi của B6 so với B4: cả ba kịch bản cho thời gian đáp ứng nhanh hơn nhưng phục vụ ít ca hơn (vùng tô hồng).
+P90 Độ lớn. Lợi ích là 6,5–8,9 giây cho mỗi ca được phục vụ, tương đương 1,4–1,9% ngưỡng SLA của ca P1 (8 phút) và 0,7–1,0% ngưỡng của ca P2 (15 phút). Chi phí là 0,37–1,10 ca không được phục vụ trên mỗi 100 ca, tức cứ khoảng 91–270 ca thì có thêm một ca không được phục vụ; nếu duy trì tải 100 ca/ngày thì tương đương khoảng 11–33 ca mỗi tháng (ngoại suy từ quy mô của bộ dữ liệu chuẩn).
+P91 Ngưỡng hòa vốn. Để so sánh trực tiếp hai đại lượng khác thứ nguyên, gọi Δ̄t là mức giảm thời gian đáp ứng trung bình, S là số ca B4 phục vụ trên 100 ca và ΔU là số ca không phục vụ thêm của B6. B6 có lợi về tổng thời gian chờ khi mỗi ca bị bỏ chịu thêm không quá
+P92 		(11)
+P93 phút so với khi được phục vụ. Hình 5 cho τ∗ ≈ 9,8 phút ở kịch bản bình thường, ≈ 30,8 phút ở cao điểm và ≈ 23,7 phút ở nhu cầu cao. Nếu một ca bị bỏ bị chậm trên 10 phút (tương đương vượt ngưỡng SLA của ca P1 và gần ngưỡng của ca P2), B6 không có lợi trong kịch bản bình thường; ở cao điểm và nhu cầu cao ngưỡng cao hơn (24–31 phút) nên B6 có thể chấp nhận được nếu ca bị bỏ nhanh chóng được một nguồn dự phòng tiếp nhận. Trong mô hình này ca bị bỏ không có hàng chờ hay xe hỗ trợ, nên độ chậm thực tế không được mô phỏng và có thể lớn hơn nhiều τ∗.
+P94 
+P95 Hình 5. Ngưỡng hòa vốn τ∗ của B6 so với B4 (cận trên, tính với S = 100) và hai ngưỡng SLA tham chiếu.
+P96 Kết luận thực tiễn. Trong cấu hình đã kiểm, bằng chứng chưa đủ để khuyến nghị thay B4 bằng B6: lợi ích về thời gian rất nhỏ so với ngưỡng SLA, còn chi phí là số ca không được phục vụ — một đại lượng có hậu quả vận hành nghiêm trọng hơn về mặt định tính. B6 chỉ đáng cân nhắc khi (a) đơn vị có cơ chế dự phòng khiến ca bị bỏ chậm thêm ít hơn τ∗, hoặc (b) hệ số đệm β và các ε được hiệu chỉnh để giảm số ca bị bỏ. Kết quả này phù hợp về định tính với nhận định của [9] rằng khi dung lượng pin và hạ tầng sạc đủ, đội xe điện giữ được thời gian đáp ứng tương đương; ở quy mô pin của bộ dữ liệu này, ràng buộc năng lượng chỉ tạo khác biệt nhỏ (mục 3.6). Không so sánh số liệu trực tiếp với [9] vì khác bối cảnh và cách đo.
+P97 3.5 Cơ chế của hiệu ứng và rủi ro chọn mẫu
+P98 Theo Mệnh đề 1, tại cùng một trạng thái B6 không thể có thời gian đáp ứng thấp hơn B4, nên mức giảm quan sát được phải đến từ hiệu ứng quỹ đạo hoặc hiệu ứng chọn mẫu. Giả thuyết về quỹ đạo là hệ số đệm β khiến B6 ưu tiên xe còn nhiều năng lượng, giảm số lần xe phải đi sạc và giữ nhiều xe sẵn sàng hơn cho các ca sau; giả thuyết này được kiểm tra bằng so sánh số lần sạc sau nhiệm vụ giữa các chính sách (chỉ tiêu có trong T2_paired_effects.csv). Về chọn mẫu, nếu toàn bộ mức giảm do B6 bỏ lại các ca có thời gian tiếp cận dài, thì thời gian tiếp cận của các ca bị bỏ phải vượt trung bình một lượng đúng bằng τ∗ ở Bảng 7. Các ngưỡng 24–31 phút (cao điểm, nhu cầu cao) lớn so với thời gian tiếp cận trong một đội 10 xe nên hiệu ứng chọn mẫu khó giải thích toàn bộ mức giảm ở hai kịch bản này; ở kịch bản bình thường (τ∗ ≈ 9,8 phút) khả năng đó không thể loại trừ chỉ bằng lập luận. Vì vậy Bảng 8 so sánh thời gian đáp ứng chỉ trên các ca cả B6 và đối chứng cùng phục vụ.
+P99 Bảng 8. Hiệu ứng lên thời gian đáp ứng trên tập ca cùng được phục vụ
+P100 [HIGHLIGHT] Ghi chú: điền từ T3_common_served.csv. Nếu Δ̄ trên tập chung gần bằng Δ̄ toàn bộ, hiệu ứng chọn mẫu nhỏ và hiệu ứng quỹ đạo là cơ chế chính; nếu Δ̄ trên tập chung gần 0, mức giảm chủ yếu do chọn mẫu và nhận định về lợi ích của B6 cần được sửa lại. [Xóa ghi chú này sau khi điền và viết 2 câu diễn giải theo kết quả.]
+P101 3.6 Cơ sở của tham số và độ nhạy
+P102 Thí nghiệm cuối chưa quét tham số trong toàn bộ mô phỏng. Để đánh giá giả định năng lượng, nhóm tác giả thực hiện phân tích độ nhạy tĩnh trên ảnh chụp trạng thái ban đầu của lần lặp R001 mỗi kịch bản: 100 ca × 10 xe × 6 bệnh viện = 6.000 ứng viên mỗi kịch bản, trong đó 3.375; 2.288 và 1.752 ứng viên (bình thường, cao điểm, nhu cầu cao) đồng thời sẵn sàng, đúng chuyên khoa và còn năng lực. Với mỗi bộ tham số, Bảng 9 cho tỷ lệ ứng viên thỏa dự trữ SOC (gồm cả chặng tới trạm sạc, có hệ số đệm). Đây là phân tích ở mức ứng viên, không phải kết quả mô phỏng, và dùng khoảng cách của bộ dữ liệu tổng hợp chứ không phải mạng OSMnx.
+P103 Bảng 9. Độ nhạy tĩnh: tỷ lệ ứng viên thỏa dự trữ SOC (%) theo tham số năng lượng
+P104 Ghi chú: giá trị cơ sở là α = 0,24 kWh/km, β = 15%, ρ = 20%; khi đổi một tham số, các tham số còn lại giữ ở giá trị cơ sở. Ở mọi bộ tham số, 100% số ca vẫn còn ít nhất một ứng viên thỏa dự trữ SOC.
+P105 Kết quả cho thấy ràng buộc SOC gần như không bị ràng buộc ở trạng thái ban đầu: năng lượng một nhiệm vụ trung bình chỉ 2,87 kWh (3,1% dung lượng pin; phân vị 95 là 5,1 kWh, tương đương 5,8%) trong khi biên SOC trên mức dự trữ trung vị là 42 điểm phần trăm. Ràng buộc chỉ bắt đầu loại ứng viên khi dự trữ tăng lên 35–40%, nghĩa là khi xe đã gần mức dự trữ sau nhiều nhiệm vụ liên tiếp. Do đó khác biệt nhỏ giữa B6 và B4 phản ánh áp lực năng lượng thấp của bộ dữ liệu chuẩn chứ chưa hẳn là giới hạn của phương pháp. Bước tiếp theo hợp lý là quét α, β, ρ và các ε trong toàn bộ mô phỏng với một kịch bản stress năng lượng (pin nhỏ, suất tiêu thụ cao, SOC ban đầu thấp), báo cáo như phân tích bổ sung thay vì thay đổi kết luận của thí nghiệm lõi.
+P106 3.7 Hạn chế và khả năng áp dụng
+P107 Dữ liệu và mô hình. Dòng ca, đội xe, trạm sạc và năng lực bệnh viện là dữ liệu tổng hợp; năng lực bệnh viện chỉ là đại diện mô phỏng và danh mục chuyên khoa là vector tĩnh. Thời gian di chuyển là thời gian lưu thông tự do trên mạng OSMnx, vốn không cung cấp lưu lượng thời gian thực, nên chênh lệch thời gian đáp ứng là kết quả trên cấu trúc mạng chứ không phải dự báo thời gian tại hiện trường. Mô hình năng lượng là xấp xỉ tuyến tính, chưa xét điều hòa, tải thiết bị, tốc độ và khí hậu của Thành phố Hồ Chí Minh. Mô hình không có hàng chờ hay xe hỗ trợ cho ca không được phục vụ.
+P108 Phạm vi suy luận. Mức ưu tiên là đại diện vận hành; chuyên khoa phù hợp không đồng nghĩa chất lượng chăm sóc; không có cơ sở để suy ra giảm tử vong, cải thiện an toàn bệnh nhân hay hiệu quả lâm sàng. Kết quả ứng với một điểm vận hành của ε, với n = 30 lần lặp mỗi kịch bản; các kiểm định bổ sung mang tính post hoc. Đánh đổi theo từng mức ưu tiên (tỷ lệ phục vụ khả thi của ca P1–P4) cần được báo cáo vì ca khẩn cấp mới là đối tượng nhạy cảm nhất với số ca bị bỏ.
+P109 Khả năng chuyển giao. Quy trình có thể đóng vai trò bản sao số phục vụ nghiên cứu: một đơn vị cấp cứu thay dòng ca tổng hợp bằng dòng cuộc gọi lịch sử đã được quản trị dữ liệu, thay năng lực mô hình bằng nguồn đã xác minh, hiệu chỉnh giao thông và năng lượng, rồi giữ nguyên thiết kế ghép cặp, kiểm tra bất biến và khóa tệp để đánh giá chính sách trước triển khai. Quy trình hiện tại không phải thiết bị y tế, chưa được chứng nhận an toàn và không được dùng để tự động hóa quyết định lâm sàng.
+P110 4 Kết luận
+P111 Nghiên cứu đã xây dựng và kiểm chứng một quy trình mô phỏng – tối ưu cho điều phối xe cấp cứu điện, trong đó mức khẩn cấp, thời gian di chuyển, năng lực tiếp nhận của bệnh viện và trạng thái năng lượng được xét đồng thời ở từng quyết định. Thí nghiệm ghép cặp 3 kịch bản × 30 lần lặp × 4 chính sách (360 lần chạy, không lỗi) cho thấy chính sách tích hợp giảm thời gian đáp ứng trung bình 0,106–0,143 phút so với chính sách nhận biết bệnh viện và 0,108–0,149 phút so với chính sách khả thi tất định, với khoảng tin cậy bootstrap 95% không chứa 0. Đổi lại, so với chính sách khả thi tất định, tỷ lệ phục vụ khả thi thấp hơn 0,37–1,10 điểm phần trăm, tương ứng 0,37–1,10 ca không được phục vụ thêm trên 100 ca.
+P112 Kết luận định lượng quan trọng nhất là chính sách tích hợp tạo ra một đánh đổi có hệ thống chứ không vượt trội toàn diện. Mức giảm 6,5–8,9 giây chỉ bằng khoảng 1,4–1,9% ngưỡng SLA của ca P1, và chỉ bù được thiệt hại về số ca không phục vụ khi mỗi ca bị bỏ chậm thêm không quá khoảng 10 phút (bình thường), 31 phút (cao điểm) và 24 phút (nhu cầu cao). Mệnh đề về tính lồng nhau của các tập khả thi cho thấy mức giảm này đến từ quỹ đạo trạng thái đội xe hoặc hiệu ứng chọn mẫu chứ không từ quy tắc chọn ở từng bước. Chính sách “gần nhất” không cùng tập khả thi nên chỉ minh họa vì sao quy tắc này chưa đủ, không dùng để khẳng định ưu thế của chính sách tích hợp.
+P113 Giá trị của nghiên cứu nằm ở công thức hóa quyết định tích hợp, thiết kế ghép cặp có kiểm soát và việc chỉ ra cả lợi ích lẫn chi phí của chính sách tích hợp, không phải một thuật toán mới. Kết luận chỉ áp dụng cho mô hình mô phỏng với thời gian lưu thông tự do và năng lực bệnh viện giả lập, và không được mở rộng thành tuyên bố về hiệu quả lâm sàng. Các hướng tiếp theo gồm hiệu chỉnh thời gian di chuyển bằng dữ liệu giao thông của Thành phố Hồ Chí Minh, thay năng lực mô hình bằng dữ liệu tiếp nhận có nguồn gốc rõ ràng, quét tham số năng lượng và ε trong toàn bộ mô phỏng với kịch bản stress năng lượng, mô hình hóa hàng chờ cho ca không được phục vụ và báo cáo đánh đổi theo từng mức ưu tiên.
+P114 Đóng góp của các tác giả
+P115 Nguyễn Minh Trúc: thiết kế bài toán, mô hình dữ liệu, tối ưu hóa, mô phỏng, phân tích và quản lý nghiên cứu. Nguyễn Phạm Ngọc Châu: rà soát quy trình điều dưỡng và cấp cứu, định nghĩa mức ưu tiên và yêu cầu tiếp nhận, phản biện tính hợp lý lâm sàng của giả định. Phạm Trần Phúc Đạt: xây dựng ràng buộc vận hành xe điện, mô hình SOC – năng lượng – sạc và kiểm tra tính hợp lý kỹ thuật ô tô. Tất cả tác giả tham gia tổng quan tài liệu, thảo luận kết quả và hiệu đính bản thảo.
+P116 Tính sẵn có của dữ liệu và mã nguồn
+P117 [HIGHLIGHT] Mã nguồn, dữ liệu tổng hợp, cấu hình, tệp khóa băm và các tệp kết quả nhỏ được công bố tại https://github.com/nmtrucworking/siev-e-ambulance-research. Dữ liệu mạng đường © OpenStreetMap contributors (giấy phép ODbL). Kết quả thô của thí nghiệm 30 cặp không được đưa lên kho mã do dung lượng [tác giả xác nhận cách cung cấp, ví dụ: có thể cung cấp theo yêu cầu]; script reviewer_tables.py tái lập các bảng 5–8 từ kết quả thô.
+P118 Lời cảm ơn
+P119 [HIGHLIGHT] [Tác giả điền thông tin tài trợ hoặc hỗ trợ theo quy định của Tạp chí; nếu không có, ghi: Nghiên cứu này không nhận tài trợ riêng.]
+P120 Tài liệu tham khảo
+P121 [1]	C. Khelfa and I. Khennak, “A survey on recent optimization strategies in ambulance dispatching and relocation problems,” Commun. Comput. Inf. Sci., pp. 192–203, 2023, doi: 10.1007/978-981-99-4484-2_15.
+P122 [2]	R. Rahmani, H. Sahebi, and A. Jalilvand-Nejad, “An integrated decision support system for emergency medical services: Optimizing dispatch, allocation, and ambulance relocation,” Heliyon, vol. 12, no. 13, p. e45259, 2026, doi: 10.1016/j.heliyon.2026.e45259.
+P123 [3]	M. Drabecki, E. Toczyłowski, K. Pieńkosz, G. Honisz, and K. Kułak, “Multi-criteria assignment problems for optimising the emergency medical services (EMS), considering non-homogeneous speciality of the emergency departments and EMS crews,” Sci. Rep., vol. 13, Art. no. 7496, 2023, doi: 10.1038/s41598-023-33831-7.
+P124 [4]	M. Yavari, R. Maihami, and M. Esmaeili, “Ambulance dispatching and relocation problem considering overcrowding of emergency departments,” IISE Trans. Healthc. Syst. Eng., vol. 12, no. 4, pp. 263–274, 2022, doi: 10.1080/24725579.2022.2064008.
+P125 [5]	Y.-Y. Xu et al., “The emergency medical service dispatch recommendation system using simulation based on bed availability,” BMC Health Serv. Res., vol. 24, Art. no. 1513, 2024, doi: 10.1186/s12913-024-12006-8.
+P126 [6]	D. Tedesco, G. Feletti, and P. Trucco, “Hospital selection decision in emergency medical services: A simulation-based assessment of assignment criteria,” J. Ind. Prod. Eng., vol. 41, no. 6, pp. 537–555, 2024, doi: 10.1080/21681015.2024.2348557.
+P127 [7]	M. T. Sutherland and R. K. Chakrabortty, “An optimal ambulance routing model using simulation based on patient medical severity,” Healthc. Anal., vol. 4, Art. no. 100256, 2023, doi: 10.1016/j.health.2023.100256.
+P128 [8]	M. Hemici, D. Zouache, B. Brahmi, A. Got, and H. Drias, “A decomposition-based multiobjective evolutionary algorithm using simulated annealing for the ambulance dispatching and relocation problem during COVID-19,” Appl. Soft Comput., vol. 141, Art. no. 110282, 2023, doi: 10.1016/j.asoc.2023.110282.
+P129 [9]	N. A. Dieleman and C. J. Jagtenberg, “Electric ambulances: Will the need for charging affect response times?,” Health Care Manag. Sci., vol. 29, Art. no. 41, 2026, doi: 10.1007/s10729-026-09786-2.
+P130 [10]	L. Rottkamp, N. Strauß, and M. Schubert, “DEAR: Dynamic electric ambulance redeployment,” in Proc. 18th Int. Symp. Spatial Temporal Databases (SSTD), Calgary, Canada, 2023, doi: 10.1145/3609956.3609959.
+P131 [11]	R. Basso, B. Kulcsár, and I. Sanchez-Diaz, “Electric vehicle routing problem with machine learning for energy prediction,” Transp. Res. B, Methodol., vol. 145, pp. 24–55, 2021, doi: 10.1016/j.trb.2020.12.007.
+P132 [12]	X.-W. Chen, B. Y. Chen, W. H. K. Lam, M. L. Tam, and W. Ma, “A bi-objective reliable path-finding algorithm for battery electric vehicle routing,” Expert Syst. Appl., vol. 182, Art. no. 115228, 2021, doi: 10.1016/j.eswa.2021.115228.
+P133 [13]	P. D. Longhitano, C. Bérenguer, and B. Echard, “Joint electric vehicle routing and battery health management integrating an explicit state of charge model,” Comput. Ind. Eng., vol. 188, Art. no. 109892, 2024, doi: 10.1016/j.cie.2024.109892.
+P134 [14]	I. Gago-Carro, U. Aldasoro, D.-J. Lee, and M. Merino, “Hierarchical compromise optimization of ambulance locations under stochastic travel times,” Comput. Oper. Res., vol. 184, Art. no. 107208, 2025, doi: 10.1016/j.cor.2025.107208.
+P135 [15]	G. Boeing et al., “OSMnx documentation,” 2026. [Online]. Available: https://osmnx.readthedocs.io/ (accessed Sep. 2026).
+P136 Multi-objective optimization of electric ambulance dispatch considering emergency severity, travel time, healthcare receiving capability and energy state
+P137 Nguyen Minh Truc*, Nguyen Pham Ngoc Chau, Pham Tran Phuc Dat
+P138 Nguyen Tat Thanh University, Ho Chi Minh City, Vietnam
+P139 *Corresponding author: Nguyen Minh Truc – Email: nmtruc.study@gmail.com
+P140 Abstract
+P141 Fleet electrification adds battery-level, energy-reserve and charging constraints to the established requirements of emergency dispatch: fast response, priority for severe cases, and a hospital with the right specialty and receiving capacity. This study evaluates, by simulation, the integration of these four factors in a per-incident dispatch decision. The method combines a controlled synthetic benchmark for Ho Chi Minh City (10 vehicles, 6 hospitals, 4 charging stations, 100 incidents per replication), travel times from the OpenStreetMap road network, discrete-event simulation, and a paired comparison of four policies: nearest dispatch, hospital-aware dispatch, deterministic energy-feasible dispatch, and an integrated policy solved as a mixed-integer program with ε-constraints. The experiment comprised 3 scenarios × 30 replications × 4 policies (360 runs, none failed). Relative to the two feasible comparators, the integrated policy reduced mean response time by 0.106–0.149 min (about 6.4–8.9 s), with 95% bootstrap confidence intervals excluding zero; in exchange, its feasible service rate was 0.37–1.10 percentage points lower than that of the deterministic energy-feasible policy. A break-even analysis shows that the time gain offsets this loss only if each case left unserved is delayed by no more than about 10 min (normal), 31 min (peak) and 24 min (high demand). The integrated policy therefore creates a systematic trade-off rather than overall dominance. Conclusions apply only to the simulation model with free-flow travel times and simulated hospital capacity; no field calibration was performed and no clinical effectiveness can be inferred.
+P142 Keywords: ambulance dispatch; electric ambulance; multi-objective optimization; state of charge; hospital selection; discrete-event simulation.
+
+TABLE 0
+0 Công trình | Trọng tâm | Điểm khác biệt của nghiên cứu này
+1 [2]–[6] | Điều phối hoặc chọn bệnh viện có xét chuyên khoa, quá tải khoa cấp cứu, giường trống hay tiêu chí chọn đích | Bổ sung ràng buộc SOC, dự trữ và sạc của xe điện ngay trong quyết định chọn xe và bệnh viện
+2 [7], [8] | Định tuyến theo mức độ nặng; tối ưu đa mục tiêu điều phối – bố trí lại xe | Kết hợp mức khẩn cấp với năng lực bệnh viện và năng lượng xe điện; so sánh ghép cặp theo bậc thang chính sách
+3 [9] | Ảnh hưởng của dung lượng pin, thời gian sạc và hạ tầng sạc tới thời gian đáp ứng (mô phỏng sự kiện rời rạc) | Bổ sung mức khẩn cấp, chuyên khoa và năng lực tiếp nhận của bệnh viện đích; xét bất định năng lượng bằng hệ số đệm
+4 [10] | Bố trí lại xe điện theo mức năng lượng còn lại và vị trí trạm sạc | Tập trung vào điều phối tại thời điểm xuất hiện ca, gồm cả chọn bệnh viện đích
+5 [11]–[13] | Định tuyến xe điện: SOC, sạc, dự báo năng lượng, độ tin cậy lộ trình, tuổi thọ pin | Đặt các ràng buộc năng lượng vào bối cảnh cấp cứu với mức khẩn cấp và chuyên khoa
+6 Nghiên cứu này | Điều phối từng ca có xét đồng thời mức khẩn cấp, thời gian di chuyển, năng lực bệnh viện và năng lượng (có hệ số đệm) | Không đề xuất thuật toán mới; đóng góp là công thức hóa tích hợp, mệnh đề lồng nhau, thiết kế ghép cặp và phân tích đánh đổi
+
+TABLE 1
+0 Tham số | Giá trị | Cơ sở / trạng thái | Miền độ nhạy đăng ký
+1 Số ca mỗi lần lặp | 100 (cố định), thời gian xuất hiện theo cường độ có hai đỉnh sáng và chiều | Quy mô chuẩn có kiểm soát | 60; 100; 150
+2 Dung lượng pin C | 70; 80; 90; 100; 110 kWh (chọn ngẫu nhiên đều) | Giả định tổng hợp | –
+3 Suất tiêu thụ α | 0,24 kWh/km | Mô hình tuyến tính, cần hiệu chỉnh bằng dữ liệu đo xe | 0,20; 0,24; 0,30
+4 Năng lượng thiết bị y tế Eyt | Phân bố chuẩn (0,32; 0,10²) kWh, cắt dưới 0,05 | Giả định tổng hợp | –
+5 Dự trữ năng lượng ρ | 20% dung lượng pin | Tham số an toàn, cần hiệu chỉnh | 10; 15; 20; 25; 30
+6 Hệ số đệm bất định β | 15% | Giả định, cần hiệu chỉnh | 0; 10; 15; 20; 30
+7 Quy tắc sạc | Đi sạc khi SOC < max(35%; ρ), sạc tới 80% | Giả định vận hành | –
+8 Năng lực tiếp nhận mô hình | Bình thường: 2 (+1 với xác suất 0,25); hạn chế: 1; tới hạn: 0; trần theo năng lực danh định 3–5 | Đại diện mô phỏng, không phải giường thực | Thời gian chờ khi hạn chế: 0; 12; 20 phút
+9 Thời gian chờ tiếp nhận | 0 phút (bình thường); 12 phút (hạn chế); không tiếp nhận (tới hạn) | Quy ước của kịch bản | –
+10 Thời gian tại hiện trường | Phân bố chuẩn (15; 4²) phút cho P1, P2 và (18; 4²) cho P3, P4; tối thiểu 5 phút | Giả định tổng hợp | –
+11 Bàn giao; giữ chỗ bệnh viện | 10 phút; 30 phút | Giả định vận hành | –
+
+TABLE 2
+0 Kịch bản | Xác suất trạng thái năng lực
+(bình thường / hạn chế / tới hạn) | Cơ cấu ưu tiên P1 / P2 / P3 / P4 (%) | SOC ban đầu (%)
+1 Bình thường | 0,80 / 0,20 / 0,00 | 15 / 30 / 35 / 20 | 45–95
+2 Cao điểm | 0,40 / 0,40 / 0,20 | 18 / 32 / 32 / 18 | 35–90
+3 Nhu cầu cao | 0,20 / 0,40 / 0,40 | 22 / 34 / 30 / 14 | 30–85
+
+TABLE 3
+0 Mã | Chính sách | Ràng buộc cứng (tập khả thi) | Quy tắc chọn
+1 B0 | Gần nhất | Sẵn sàng; tiếp cận được; bệnh viện nhận cấp cứu; đủ năng lượng vật lý tới bệnh viện | Cực tiểu từ điển theo (r, t, mã bệnh viện)
+2 B3 | Nhận biết bệnh viện | B0 + chuyên khoa phù hợp + còn năng lực tiếp nhận | Cực tiểu từ điển theo (r, u, mã bệnh viện)
+3 B4 | Khả thi xe điện tất định | B3 + dự trữ SOC tất định: Etđ ≤ U | Cực tiểu từ điển theo (r, u, ftđ)
+4 B6 | Tích hợp có xét bất định | B3 + dự trữ SOC có hệ số đệm: Ebđ ≤ U | MILP (4)–(7) với ràng buộc ε
+
+TABLE 4
+0 Kịch bản | Chính sách | Thời gian đáp ứng (phút) | Tỷ lệ phục vụ khả thi (%) | Tỷ lệ đạt SLA (%) | Thời gian tới bệnh viện phù hợp (phút)
+1 Bình thường | B0 | [●] ± [●] | [●] ± [●] | [●] ± [●] | [●] ± [●]
+2  | B3 | [●] ± [●] | [●] ± [●] | [●] ± [●] | [●] ± [●]
+3  | B4 | [●] ± [●] | [●] ± [●] | [●] ± [●] | [●] ± [●]
+4  | B6 | [●] ± [●] | [●] ± [●] | [●] ± [●] | [●] ± [●]
+5 Cao điểm | B0 | [●] ± [●] | [●] ± [●] | [●] ± [●] | [●] ± [●]
+6  | B3 | [●] ± [●] | [●] ± [●] | [●] ± [●] | [●] ± [●]
+7  | B4 | [●] ± [●] | [●] ± [●] | [●] ± [●] | [●] ± [●]
+8  | B6 | [●] ± [●] | [●] ± [●] | [●] ± [●] | [●] ± [●]
+9 Nhu cầu cao | B0 | [●] ± [●] | [●] ± [●] | [●] ± [●] | [●] ± [●]
+10  | B3 | [●] ± [●] | [●] ± [●] | [●] ± [●] | [●] ± [●]
+11  | B4 | [●] ± [●] | [●] ± [●] | [●] ± [●] | [●] ± [●]
+12  | B6 | [●] ± [●] | [●] ± [●] | [●] ± [●] | [●] ± [●]
+
+TABLE 5
+0 Kịch bản | Đối chứng | Δ̄ thời gian đáp ứng (phút) [KTC 95%] | p (Holm) | Δ̄ tỷ lệ phục vụ khả thi (điểm %) [KTC 95%] | p (Holm)
+1 Bình thường | B3 | −0,106 [●; ●] | [●] | [●] [●; ●] | [●]
+2  | B4 | −0,108 [●; ●] | [●] | −1,10 [●; ●] | [●]
+3 Cao điểm | B3 | −0,123 [●; ●] | [●] | [●] [●; ●] | [●]
+4  | B4 | −0,114 [●; ●] | [●] | −0,37 [●; ●] | [●]
+5 Nhu cầu cao | B3 | −0,143 [●; ●] | [●] | [●] [●; ●] | [●]
+6  | B4 | −0,149 [●; ●] | [●] | −0,63 [●; ●] | [●]
+
+TABLE 6
+0 Kịch bản | Δ̄ thời gian đáp ứng (giây) | Mức giảm / SLA ca P1 (%) | Δ̄ tỷ lệ phục vụ khả thi (điểm %) | Ca không phục vụ thêm / 100 ca | Tổng thời gian tiết kiệm / 100 ca (phút) | Ngưỡng hòa vốn τ∗ (phút)
+1 Bình thường | −6,5 | 1,35 | −1,10 | 1,10 | ≈ 10,8 | ≈ 9,8
+2 Cao điểm | −6,8 | 1,43 | −0,37 | 0,37 | ≈ 11,4 | ≈ 30,8
+3 Nhu cầu cao | −8,9 | 1,86 | −0,63 | 0,63 | ≈ 14,9 | ≈ 23,7
+
+TABLE 7
+0 Kịch bản | Đối chứng | Số ca cùng phục vụ (TB) | Δ̄ thời gian đáp ứng trên tập chung (phút) [KTC 95%] | Δ̄ trên toàn bộ ca phục vụ (phút, Bảng 6)
+1 Bình thường | B3 | [●] | [●] [●; ●] | −0,106
+2  | B4 | [●] | [●] [●; ●] | −0,108
+3 Cao điểm | B3 | [●] | [●] [●; ●] | −0,123
+4  | B4 | [●] | [●] [●; ●] | −0,114
+5 Nhu cầu cao | B3 | [●] | [●] [●; ●] | −0,143
+6  | B4 | [●] | [●] [●; ●] | −0,149
+
+TABLE 8
+0 Tham số thay đổi | Giá trị | Bình thường | Cao điểm | Nhu cầu cao
+1 Suất tiêu thụ α (kWh/km) | 0,20 | 100,0 | 100,0 | 100,0
+2  | 0,24 (cơ sở) | 100,0 | 100,0 | 100,0
+3  | 0,30 | 100,0 | 100,0 | 100,0
+4  | 0,50 | 100,0 | 100,0 | 100,0
+5 Hệ số đệm β (%) | 0 | 100,0 | 100,0 | 100,0
+6  | 15 (cơ sở) | 100,0 | 100,0 | 100,0
+7  | 30 | 100,0 | 100,0 | 100,0
+8 Dự trữ ρ (%) | 20 (cơ sở) | 100,0 | 100,0 | 100,0
+9  | 30 | 100,0 | 100,0 | 99,9
+10  | 35 | 100,0 | 98,5 | 87,6
+11  | 40 | 99,6 | 81,2 | 87,5
+12 Tổ hợp khắc nghiệt | α = 0,50; β = 30%; ρ = 35% | 98,7 | 79,5 | 87,5

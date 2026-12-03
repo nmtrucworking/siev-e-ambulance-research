@@ -1,0 +1,7 @@
+scenario,comparator,delta_t_min,extra_unserved_per_100,served_comparator,tau_break_even_min
+normal,B3,0.1056,1.1000,96.5667,
+normal,B4,0.1084,1.1000,96.5667,
+peak,B3,0.1226,0.2667,91.6667,
+peak,B4,0.1141,0.3667,91.7667,
+high_demand,B3,0.1431,0.4667,84.5333,
+high_demand,B4,0.1491,0.6333,84.7000,

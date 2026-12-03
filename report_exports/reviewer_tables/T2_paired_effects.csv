@@ -1,0 +1,73 @@
+scenario,comparator,metric,label,direction_good,n,mean,ci_low,ci_high,dz,p_wilcoxon,p_ttest,p_shapiro_diff,family,p_wilcoxon_holm,p_ttest_holm
+normal,B3,avg_response_time_min,Thời gian đáp ứng TB (phút),-1,30,0.10564,0.05178,0.16066,0.68046,0.00095,0.00083,0.42215,primary,0.00523,0.00417
+normal,B3,feasible_rate_overall,Tỷ lệ phục vụ khả thi (%),1,30,-1.10000,-1.50000,-0.70000,-0.95222,0.00007,0.00001,0.05260,primary,0.00059,0.00014
+normal,B3,SLA_pass_rate,Tỷ lệ đạt SLA (%),1,30,-1.46667,-2.03333,-0.90000,-0.90919,0.00027,0.00003,0.13381,secondary,0.01500,0.00148
+normal,B3,time_to_compatible_hospital,Thời gian tới bệnh viện phù hợp (phút),-1,30,0.28598,0.21275,0.35559,1.41767,0.00000,0.00000,0.39464,secondary,0.00001,0.00000
+normal,B3,P95_response_P1,P95 thời gian đáp ứng ca P1 (phút),-1,30,0.17877,-0.13178,0.52852,0.19012,0.59218,0.30633,0.00068,secondary,1.00000,1.00000
+normal,B3,unserved_count,Số ca không được phục vụ / 100 ca,-1,30,1.10000,0.70000,1.50000,0.95222,0.00011,0.00001,0.05260,secondary,0.00629,0.00078
+normal,B3,feasible_rate_P1,Tỷ lệ phục vụ khả thi ca P1 (%),1,30,-0.23196,-1.72023,1.25738,-0.05576,0.75448,0.76225,0.00023,secondary,1.00000,1.00000
+normal,B3,feasible_rate_P2,Tỷ lệ phục vụ khả thi ca P2 (%),1,30,-1.59225,-2.74015,-0.52359,-0.51266,0.01558,0.00883,0.00043,secondary,0.70096,0.41892
+normal,B3,feasible_rate_P3,Tỷ lệ phục vụ khả thi ca P3 (%),1,30,-0.97135,-1.80895,-0.10974,-0.40566,0.07108,0.03425,0.00042,secondary,1.00000,1.00000
+normal,B3,feasible_rate_P4,Tỷ lệ phục vụ khả thi ca P4 (%),1,30,-1.38290,-2.26933,-0.52868,-0.56283,0.01266,0.00447,0.00001,secondary,0.63298,0.22343
+normal,B3,charged_after_mission_count,Số lần sạc sau nhiệm vụ / ngày (chẩn đoán cơ chế),0,30,-0.93333,-1.36667,-0.50000,-0.74214,0.00176,0.00034,0.01488,secondary,0.09350,0.01811
+normal,B3,b6_epsilon_relaxation_count,Số lần nới ràng buộc ε của B6 (chỉ có ý nghĩa với B6),0,30,0.03333,0.00000,0.10000,0.18257,0.31731,0.32558,0.00000,secondary,1.00000,1.00000
+normal,B4,avg_response_time_min,Thời gian đáp ứng TB (phút),-1,30,0.10840,0.05312,0.16124,0.70933,0.00087,0.00055,0.36158,primary,0.00523,0.00328
+normal,B4,feasible_rate_overall,Tỷ lệ phục vụ khả thi (%),1,30,-1.10000,-1.46667,-0.73333,-1.03590,0.00005,0.00000,0.02514,primary,0.00044,0.00005
+normal,B4,SLA_pass_rate,Tỷ lệ đạt SLA (%),1,30,-1.46667,-2.00000,-0.93333,-0.97616,0.00024,0.00001,0.09816,secondary,0.01354,0.00055
+normal,B4,time_to_compatible_hospital,Thời gian tới bệnh viện phù hợp (phút),-1,30,0.29128,0.21894,0.36045,1.44805,0.00000,0.00000,0.13794,secondary,0.00001,0.00000
+normal,B4,P95_response_P1,P95 thời gian đáp ứng ca P1 (phút),-1,30,0.18589,-0.12241,0.53104,0.20031,0.50570,0.28161,0.00070,secondary,1.00000,1.00000
+normal,B4,unserved_count,Số ca không được phục vụ / 100 ca,-1,30,1.10000,0.73333,1.46667,1.03590,0.00007,0.00000,0.02514,secondary,0.00430,0.00023
+normal,B4,feasible_rate_P1,Tỷ lệ phục vụ khả thi ca P1 (%),1,30,-0.44029,-1.83922,0.93973,-0.11071,0.57407,0.54896,0.00007,secondary,1.00000,1.00000
+normal,B4,feasible_rate_P2,Tỷ lệ phục vụ khả thi ca P2 (%),1,30,-1.70719,-2.89967,-0.57011,-0.52725,0.01311,0.00726,0.00064,secondary,0.64002,0.35575
+normal,B4,feasible_rate_P3,Tỷ lệ phục vụ khả thi ca P3 (%),1,30,-0.89742,-1.61494,-0.10496,-0.41734,0.06395,0.02975,0.00037,secondary,1.00000,1.00000
+normal,B4,feasible_rate_P4,Tỷ lệ phục vụ khả thi ca P4 (%),1,30,-1.22417,-2.10649,-0.39876,-0.51350,0.02157,0.00873,0.00001,secondary,0.92742,0.41892
+normal,B4,charged_after_mission_count,Số lần sạc sau nhiệm vụ / ngày (chẩn đoán cơ chế),0,30,0.13333,-0.30000,0.56667,0.10649,0.60134,0.56424,0.09560,secondary,1.00000,1.00000
+normal,B4,b6_epsilon_relaxation_count,Số lần nới ràng buộc ε của B6 (chỉ có ý nghĩa với B6),0,30,0.03333,0.00000,0.10000,0.18257,0.31731,0.32558,0.00000,secondary,1.00000,1.00000
+peak,B3,avg_response_time_min,Thời gian đáp ứng TB (phút),-1,30,0.12259,0.07516,0.16885,0.91276,0.00001,0.00003,0.07907,primary,0.00007,0.00023
+peak,B3,feasible_rate_overall,Tỷ lệ phục vụ khả thi (%),1,30,-0.26667,-0.70000,0.20000,-0.20756,0.20239,0.26490,0.03100,primary,0.37922,0.33928
+peak,B3,SLA_pass_rate,Tỷ lệ đạt SLA (%),1,30,-0.66667,-1.30000,-0.00000,-0.36899,0.06649,0.05260,0.19511,secondary,1.00000,1.00000
+peak,B3,time_to_compatible_hospital,Thời gian tới bệnh viện phù hợp (phút),-1,30,0.10571,0.01997,0.18741,0.43682,0.02933,0.02343,0.50574,secondary,1.00000,1.00000
+peak,B3,P95_response_P1,P95 thời gian đáp ứng ca P1 (phút),-1,30,0.32044,-0.00141,0.66978,0.33840,0.07772,0.07401,0.00549,secondary,1.00000,1.00000
+peak,B3,unserved_count,Số ca không được phục vụ / 100 ca,-1,30,0.26667,-0.20000,0.70000,0.20756,0.34122,0.26490,0.03100,secondary,1.00000,1.00000
+peak,B3,feasible_rate_P1,Tỷ lệ phục vụ khả thi ca P1 (%),1,30,-0.34898,-1.60619,0.80493,-0.10186,0.26203,0.58119,0.00000,secondary,1.00000,1.00000
+peak,B3,feasible_rate_P2,Tỷ lệ phục vụ khả thi ca P2 (%),1,30,-0.64848,-1.54403,0.22481,-0.25852,0.24112,0.16743,0.00003,secondary,1.00000,1.00000
+peak,B3,feasible_rate_P3,Tỷ lệ phục vụ khả thi ca P3 (%),1,30,-0.11470,-1.23952,0.99753,-0.03612,0.83105,0.84455,0.04601,secondary,1.00000,1.00000
+peak,B3,feasible_rate_P4,Tỷ lệ phục vụ khả thi ca P4 (%),1,30,0.36330,-0.67205,1.40725,0.12461,0.46184,0.50034,0.00000,secondary,1.00000,1.00000
+peak,B3,charged_after_mission_count,Số lần sạc sau nhiệm vụ / ngày (chẩn đoán cơ chế),0,30,-0.76667,-1.16667,-0.40000,-0.69424,0.00141,0.00068,0.02460,secondary,0.07613,0.03615
+peak,B3,b6_epsilon_relaxation_count,Số lần nới ràng buộc ε của B6 (chỉ có ý nghĩa với B6),0,30,0.20000,0.06667,0.36667,0.49160,0.01431,0.01165,0.00000,secondary,0.67238,0.53612
+peak,B4,avg_response_time_min,Thời gian đáp ứng TB (phút),-1,30,0.11412,0.06825,0.15954,0.87639,0.00003,0.00004,0.34253,primary,0.00038,0.00035
+peak,B4,feasible_rate_overall,Tỷ lệ phục vụ khả thi (%),1,30,-0.36667,-0.86667,0.16667,-0.25714,0.12641,0.16964,0.05649,primary,0.37922,0.33928
+peak,B4,SLA_pass_rate,Tỷ lệ đạt SLA (%),1,30,-0.83333,-1.46667,-0.16667,-0.45293,0.01634,0.01915,0.06425,secondary,0.71906,0.84277
+peak,B4,time_to_compatible_hospital,Thời gian tới bệnh viện phù hợp (phút),-1,30,0.09550,0.01304,0.17300,0.41716,0.03272,0.02982,0.30352,secondary,1.00000,1.00000
+peak,B4,P95_response_P1,P95 thời gian đáp ứng ca P1 (phút),-1,30,0.29363,-0.02125,0.63154,0.31877,0.11375,0.09141,0.02151,secondary,1.00000,1.00000
+peak,B4,unserved_count,Số ca không được phục vụ / 100 ca,-1,30,0.36667,-0.16667,0.86667,0.25714,0.18954,0.16964,0.05649,secondary,1.00000,1.00000
+peak,B4,feasible_rate_P1,Tỷ lệ phục vụ khả thi ca P1 (%),1,30,-0.34898,-1.60619,0.80493,-0.10186,0.26203,0.58119,0.00000,secondary,1.00000,1.00000
+peak,B4,feasible_rate_P2,Tỷ lệ phục vụ khả thi ca P2 (%),1,30,-0.89268,-1.73362,-0.09466,-0.38602,0.05934,0.04320,0.00001,secondary,1.00000,1.00000
+peak,B4,feasible_rate_P3,Tỷ lệ phục vụ khả thi ca P3 (%),1,30,-0.11806,-1.22007,0.93386,-0.03865,0.79309,0.83382,0.03998,secondary,1.00000,1.00000
+peak,B4,feasible_rate_P4,Tỷ lệ phục vụ khả thi ca P4 (%),1,30,0.21178,-0.76465,1.20370,0.07545,0.68447,0.68245,0.00000,secondary,1.00000,1.00000
+peak,B4,charged_after_mission_count,Số lần sạc sau nhiệm vụ / ngày (chẩn đoán cơ chế),0,30,0.23333,-0.10000,0.56667,0.24948,0.18236,0.18229,0.01073,secondary,1.00000,1.00000
+peak,B4,b6_epsilon_relaxation_count,Số lần nới ràng buộc ε của B6 (chỉ có ý nghĩa với B6),0,30,0.20000,0.06667,0.36667,0.49160,0.01431,0.01165,0.00000,secondary,0.67238,0.53612
+high_demand,B3,avg_response_time_min,Thời gian đáp ứng TB (phút),-1,30,0.14307,0.08330,0.20016,0.85951,0.00010,0.00006,0.55110,primary,0.00069,0.00040
+high_demand,B3,feasible_rate_overall,Tỷ lệ phục vụ khả thi (%),1,30,-0.46667,-1.00000,0.06667,-0.30596,0.17674,0.10453,0.01873,primary,0.37922,0.31358
+high_demand,B3,SLA_pass_rate,Tỷ lệ đạt SLA (%),1,30,-1.06667,-1.63333,-0.46667,-0.65096,0.00339,0.00128,0.05851,secondary,0.17290,0.06543
+high_demand,B3,time_to_compatible_hospital,Thời gian tới bệnh viện phù hợp (phút),-1,30,0.11231,0.00472,0.21615,0.37222,0.05492,0.05068,0.78817,secondary,1.00000,1.00000
+high_demand,B3,P95_response_P1,P95 thời gian đáp ứng ca P1 (phút),-1,30,0.43495,0.07826,0.78943,0.42781,0.02881,0.02619,0.01352,secondary,1.00000,1.00000
+high_demand,B3,unserved_count,Số ca không được phục vụ / 100 ca,-1,30,0.46667,-0.06667,1.00000,0.30596,0.14430,0.10453,0.01873,secondary,1.00000,1.00000
+high_demand,B3,feasible_rate_P1,Tỷ lệ phục vụ khả thi ca P1 (%),1,30,-0.39013,-1.87414,0.95640,-0.09651,0.89994,0.60110,0.00050,secondary,1.00000,1.00000
+high_demand,B3,feasible_rate_P2,Tỷ lệ phục vụ khả thi ca P2 (%),1,30,-0.15426,-1.41682,1.11678,-0.04342,0.89604,0.81368,0.21520,secondary,1.00000,1.00000
+high_demand,B3,feasible_rate_P3,Tỷ lệ phục vụ khả thi ca P3 (%),1,30,-0.78605,-1.82132,0.30202,-0.26027,0.05790,0.16466,0.00975,secondary,1.00000,1.00000
+high_demand,B3,feasible_rate_P4,Tỷ lệ phục vụ khả thi ca P4 (%),1,30,-0.74147,-2.98568,1.43782,-0.12179,0.68762,0.51001,0.00020,secondary,1.00000,1.00000
+high_demand,B3,charged_after_mission_count,Số lần sạc sau nhiệm vụ / ngày (chẩn đoán cơ chế),0,30,-0.43333,-0.76667,-0.06667,-0.43062,0.03066,0.02530,0.00685,secondary,1.00000,1.00000
+high_demand,B3,b6_epsilon_relaxation_count,Số lần nới ràng buộc ε của B6 (chỉ có ý nghĩa với B6),0,30,0.23333,0.06667,0.46667,0.41057,0.03843,0.03229,0.00000,secondary,1.00000,1.00000
+high_demand,B4,avg_response_time_min,Thời gian đáp ứng TB (phút),-1,30,0.14909,0.09451,0.20286,0.96435,0.00003,0.00001,0.38677,primary,0.00038,0.00013
+high_demand,B4,feasible_rate_overall,Tỷ lệ phục vụ khả thi (%),1,30,-0.63333,-1.16667,-0.09917,-0.40486,0.03881,0.03458,0.09297,primary,0.15524,0.13833
+high_demand,B4,SLA_pass_rate,Tỷ lệ đạt SLA (%),1,30,-1.30000,-1.96667,-0.63333,-0.68549,0.00258,0.00078,0.08790,secondary,0.13414,0.04033
+high_demand,B4,time_to_compatible_hospital,Thời gian tới bệnh viện phù hợp (phút),-1,30,0.11960,0.02065,0.21459,0.43193,0.02479,0.02489,0.76523,secondary,1.00000,1.00000
+high_demand,B4,P95_response_P1,P95 thời gian đáp ứng ca P1 (phút),-1,30,0.42110,0.07516,0.76317,0.43359,0.01306,0.02439,0.00410,secondary,0.64002,1.00000
+high_demand,B4,unserved_count,Số ca không được phục vụ / 100 ca,-1,30,0.63333,0.09917,1.16667,0.40486,0.03682,0.03458,0.09297,secondary,1.00000,1.00000
+high_demand,B4,feasible_rate_P1,Tỷ lệ phục vụ khả thi ca P1 (%),1,30,-0.99890,-2.49864,0.36535,-0.24369,0.19519,0.19234,0.00009,secondary,1.00000,1.00000
+high_demand,B4,feasible_rate_P2,Tỷ lệ phục vụ khả thi ca P2 (%),1,30,0.09470,-1.17518,1.30873,0.02739,1.00000,0.88177,0.05407,secondary,1.00000,1.00000
+high_demand,B4,feasible_rate_P3,Tỷ lệ phục vụ khả thi ca P3 (%),1,30,-0.82831,-2.08445,0.55561,-0.21759,0.07587,0.24301,0.00223,secondary,1.00000,1.00000
+high_demand,B4,feasible_rate_P4,Tỷ lệ phục vụ khả thi ca P4 (%),1,30,-1.21533,-3.64577,0.99040,-0.18739,0.41177,0.31321,0.00001,secondary,1.00000,1.00000
+high_demand,B4,charged_after_mission_count,Số lần sạc sau nhiệm vụ / ngày (chẩn đoán cơ chế),0,30,0.33333,0.00000,0.66667,0.36143,0.06401,0.05731,0.00500,secondary,1.00000,1.00000
+high_demand,B4,b6_epsilon_relaxation_count,Số lần nới ràng buộc ε của B6 (chỉ có ý nghĩa với B6),0,30,0.23333,0.06667,0.46667,0.41057,0.03843,0.03229,0.00000,secondary,1.00000,1.00000
