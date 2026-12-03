@@ -1,0 +1,18 @@
+{
+  "scenarios": [
+    "normal"
+  ],
+  "policies": [
+    "B0",
+    "B3",
+    "B4",
+    "B6"
+  ],
+  "replications_per_scenario_requested": 1,
+  "expected_policy_runs": 4,
+  "completed_policy_runs": 4,
+  "failed_policy_runs": 0,
+  "allow_haversine_fallback": false,
+  "final_evidence_ready": true,
+  "warning": null
+}

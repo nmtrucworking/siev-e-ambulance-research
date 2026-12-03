@@ -1,0 +1,2 @@
+scenario_id,replication_id,policy_id,incident_id,violation_type,candidate_id
+normal,R027,B3,NO_R027_I018,response_sla,NO_R027_I018__A01__H001

@@ -1,0 +1,4 @@
+scenario_id,replication_id,policy_id,incident_id,violation_type,candidate_id
+high_demand,R002,B6,HI_R002_I063,response_sla,HI_R002_I063__A04__H004
+high_demand,R002,B6,HI_R002_I094,response_sla,HI_R002_I094__A02__H001
+high_demand,R002,B6,HI_R002_I099,response_sla,HI_R002_I099__A05__H006

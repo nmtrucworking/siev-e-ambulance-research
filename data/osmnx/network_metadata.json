@@ -1,0 +1,75 @@
+{
+  "osmnx_version": "2.1.1",
+  "network_type": "drive",
+  "bbox_order": [
+    "west",
+    "south",
+    "east",
+    "north"
+  ],
+  "bbox": {
+    "west": 106.536939,
+    "south": 10.659958,
+    "east": 106.82093,
+    "north": 10.873602
+  },
+  "graph_source": "graphml_cache",
+  "nodes": 71790,
+  "edges": 165980,
+  "graph_crs": "epsg:4326",
+  "speed_model": "OSMnx add_edge_speeds default imputation; requires later local calibration",
+  "travel_time_model": "edge length / speed_kph free-flow baseline",
+  "traffic_applied": false,
+  "emergency_vehicle_priority_modelled": false,
+  "snap_review_threshold_m": 250.0,
+  "snap_review_count": 383,
+  "snap_review_rate": 0.03864783047426842,
+  "snap_max_distance_m": 3350.107145741327,
+  "edge_qa": {
+    "edge_count": 165980,
+    "missing_length": 0,
+    "missing_speed_kph": 0,
+    "missing_travel_time_s": 0,
+    "speed_kph_median": 42.668810289389064,
+    "travel_time_s_median": 4.759877971022324
+  },
+  "incident_hospital_qa": {
+    "rows": 54000,
+    "reachable_rate": 0.9975555555555555,
+    "unreachable_count": 132,
+    "incidents_total": 9000,
+    "incidents_with_zero_reachable_hospitals": 22,
+    "incidents_with_partial_reachability": 0,
+    "min_reachable_hospitals_per_incident": 0,
+    "network_to_haversine_ratio_median": 1.2947381040499109,
+    "network_to_haversine_ratio_p95": 1.6675203600834243
+  },
+  "hospital_charger_rows": 24,
+  "hospital_charger_reachable_rate": 1.0,
+  "precheck": {
+    "root": "/Users/nguyenminhtruc-mac/Developer/Research/siev-e-ambulance-research-operations",
+    "osmnx_version": "2.1.1",
+    "network_type": "drive",
+    "points": 9910,
+    "point_type_counts": {
+      "incident": 9000,
+      "fleet_initial": 900,
+      "hospital": 6,
+      "charger": 4
+    },
+    "bbox": {
+      "west": 106.536939,
+      "south": 10.659958,
+      "east": 106.82093,
+      "north": 10.873602
+    },
+    "existing_graph": true
+  },
+  "generated_files": [
+    "study_graph.graphml",
+    "point_node_map.csv",
+    "snap_qa.csv",
+    "incident_hospital_od.csv.gz",
+    "hospital_charger_od.csv"
+  ]
+}

@@ -1,0 +1,7 @@
+scenario_id,replication_id,policy_id,incident_id,violation_type,candidate_id
+high_demand,R021,B3,HI_R021_I016,response_sla,HI_R021_I016__A02__H003
+high_demand,R021,B3,HI_R021_I018,response_sla,HI_R021_I018__A10__H006
+high_demand,R021,B3,HI_R021_I024,response_sla,HI_R021_I024__A05__H003
+high_demand,R021,B3,HI_R021_I037,response_sla,HI_R021_I037__A03__H006
+high_demand,R021,B3,HI_R021_I057,response_sla,HI_R021_I057__A05__H004
+high_demand,R021,B3,HI_R021_I097,response_sla,HI_R021_I097__A04__H003

@@ -1,0 +1,6 @@
+scenario_id,replication_id,policy_id,incident_id,violation_type,candidate_id
+normal,R023,B4,NO_R023_I028,response_sla,NO_R023_I028__A09__H005
+normal,R023,B4,NO_R023_I037,response_sla,NO_R023_I037__A04__H006
+normal,R023,B4,NO_R023_I086,response_sla,NO_R023_I086__A06__H006
+normal,R023,B4,NO_R023_I094,response_sla,NO_R023_I094__A04__H003
+normal,R023,B4,NO_R023_I100,response_sla,NO_R023_I100__A04__H006

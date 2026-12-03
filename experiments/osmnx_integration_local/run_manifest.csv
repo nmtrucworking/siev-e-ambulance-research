@@ -1,0 +1,5 @@
+scenario_id,replication_id,random_seed,common_random_group,policy_id
+normal,R001,20260929,normal_R001,B0
+normal,R001,20260929,normal_R001,B3
+normal,R001,20260929,normal_R001,B4
+normal,R001,20260929,normal_R001,B6

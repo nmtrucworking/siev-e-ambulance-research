@@ -1,0 +1,10 @@
+{
+  "pairs_total_present": 90,
+  "complete_pairs": 90,
+  "all_pairs_complete": true,
+  "scenario_replication_counts": {
+    "high_demand": 30,
+    "normal": 30,
+    "peak": 30
+  }
+}

@@ -1,0 +1,6 @@
+scenario_id,replication_id,policy_id,incident_id,violation_type,candidate_id
+peak,R029,B3,PE_R029_I033,response_sla,PE_R029_I033__A08__H003
+peak,R029,B3,PE_R029_I079,response_sla,PE_R029_I079__A07__H003
+peak,R029,B3,PE_R029_I081,response_sla,PE_R029_I081__A05__H004
+peak,R029,B3,PE_R029_I093,response_sla,PE_R029_I093__A05__H006
+peak,R029,B3,PE_R029_I099,response_sla,PE_R029_I099__A08__H001
